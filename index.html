@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samba Poker Team — O maior time de poker do Brasil</title>
+<meta name="description" content="Desde 2013, o Samba forma e reúne os jogadores que vencem os maiores torneios de poker do mundo. Oito times, coaches de elite e estrutura completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (identidade visual do site atual) ===== */
+:root{
+  --accent:#c71f26; --accent-dark:#b91d25;
+  --black:#08090b; --black-2:#0b0b0e; --dark:#101114; --ink:#18191c; --card:#17181c; --card-2:#25262a;
+  --white:#fff; --paper:#f6f6f5; --soft:#eeeef0; --line:#dedee1; --muted:#66686e; --muted-d:#a6a7af;
+  --samba:#c71f26; --hop:#347cc7; --inside:#188f91; --latam:#16835b; --pagodinho:#d9732b; --resenha:#d73b40; --rock:#8c55c5; --dono:#bc8d36;
+  --radius:8px; --max:1280px;
+  /* Fonte: troque aqui se a marca tiver outra oficial */
+  --display:"Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --text:"Barlow", Arial, Helvetica, sans-serif;
+  --img:"assets/";
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--black);color:var(--white);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
+.kicker{font:700 14px/1 var(--text);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:var(--radius);font:700 15px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;border:1.5px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--accent);color:#fff}.btn-red:hover{background:var(--accent-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.04)}.btn-ghost:hover{border-color:#fff}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tbd{outline:1px dashed rgba(255,255,255,.35);outline-offset:6px}
+.tbd-note{font-size:12px;color:var(--muted-d);margin-top:6px}
+
+/* ===== Header ===== */
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.hdr.solid{background:rgba(8,9,11,.92);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.08)}
+.hdr .wrap{display:flex;align-items:center;gap:32px;height:80px}
+.hdr .logo img{height:44px;width:auto}
+.nav{display:flex;gap:28px;margin-left:auto}
+.nav a{font:600 15px/1 var(--text);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.8);padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--accent)}
+.hdr-cta{display:flex;gap:10px}
+.hdr-cta .btn{height:44px;padding:0 18px;font-size:13px}
+.lang{font:600 13px var(--text);color:var(--muted-d);display:flex;gap:8px}
+.lang b{color:#fff}
+.burger{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);width:44px;height:44px;color:#fff;cursor:pointer}
+.burger svg{width:22px;height:22px}
+@media(max-width:1080px){
+  .nav,.hdr-cta,.lang{display:none}.burger{display:grid;place-items:center}
+  .hdr.open{background:var(--black)}
+  .hdr.open .nav{display:flex;position:fixed;inset:80px 0 0;flex-direction:column;gap:0;background:var(--black);padding:16px 24px}
+  .hdr.open .nav a{font:800 34px/1 var(--display);padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hdr.open .nav .m-cta{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+}
+.nav .m-cta{display:none}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 20%;transform:scale(1.06);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg,rgba(8,9,11,.96) 0%,rgba(8,9,11,.82) 38%,rgba(8,9,11,.25) 70%,rgba(8,9,11,.5) 100%),
+  linear-gradient(0deg,var(--black) 0%,rgba(8,9,11,0) 40%)}
+.hero .wrap{padding:160px 0 96px}
+.hero h1{font-size:clamp(56px,9.4vw,150px);max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{font-size:clamp(18px,1.6vw,22px);color:rgba(255,255,255,.82);max-width:540px;margin:28px 0 40px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .caption{position:absolute;right:24px;bottom:28px;font-size:13px;color:rgba(255,255,255,.6);text-align:right;max-width:280px}
+.hero .caption b{display:block;color:#fff;font:700 15px var(--text)}
+@media(max-width:700px){.hero::before{background:linear-gradient(0deg,var(--black) 30%,rgba(8,9,11,.55) 70%,rgba(8,9,11,.35))}.hero .caption{display:none}.hero .ctas .btn{flex:1 1 100%}}
+
+/* ===== Números ===== */
+.stats{border-block:1px solid rgba(255,255,255,.08);background:var(--black-2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.stat{padding:44px 20px;border-left:1px solid rgba(255,255,255,.08)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font:800 clamp(44px,4.6vw,72px)/1 var(--display);letter-spacing:-.01em}
+.stat .n span{color:var(--accent)}
+.stat .l{font-size:14px;color:var(--muted-d);margin-top:10px;line-height:1.35}
+@media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(4){border-left:0;padding-left:0}.stat{border-top:1px solid rgba(255,255,255,.08)}.stat:nth-child(-n+3){border-top:0}}
+@media(max-width:560px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:28px 14px}.stat:nth-child(odd){border-left:0;padding-left:0}.stat:nth-child(4){border-left:1px solid rgba(255,255,255,.08);padding-left:14px}.stat:nth-child(3){border-top:1px solid rgba(255,255,255,.08)}}
+
+/* ===== Seções ===== */
+section{padding:clamp(88px,11vw,150px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(44px,6.4vw,96px);max-width:14ch}
+.sec-head p{color:var(--muted-d);max-width:420px}
+
+/* Manifesto */
+.manifesto{background:var(--black)}
+.manifesto .big{font:800 clamp(38px,5.6vw,84px)/1 var(--display);text-transform:uppercase;max-width:18ch}
+.manifesto .big span{color:rgba(255,255,255,.28)}
+.manifesto .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:72px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+.manifesto h3{font-size:30px;margin-bottom:12px}
+.manifesto .cols p{color:var(--muted-d)}
+@media(max-width:800px){.manifesto .cols{grid-template-columns:1fr;gap:28px}}
+
+/* Conquistas */
+.wins{background:var(--dark)}
+.wins-grid{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:20px}
+.trophy{position:relative;border-radius:var(--radius);overflow:hidden;min-height:300px;display:flex;align-items:flex-end;isolation:isolate;background:var(--card)}
+.trophy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}
+.trophy:hover img{transform:scale(1.04)}
+.trophy::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,9,11,.95) 10%,rgba(8,9,11,.2) 65%)}
+.trophy .in{padding:28px}
+.trophy.main{grid-row:span 2;min-height:640px}
+.trophy .prize{font:800 clamp(40px,4.4vw,68px)/1 var(--display)}
+.trophy.main .prize{font-size:clamp(56px,6.6vw,104px)}
+.trophy .ev{font:700 22px/1.1 var(--display);text-transform:uppercase;margin:8px 0 10px}
+.trophy .who{font-size:15px;color:rgba(255,255,255,.75)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;background:rgba(8,9,11,.7);border:1px solid rgba(255,255,255,.14);padding:7px 10px;border-radius:4px;margin-bottom:16px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent))}
+.win-list{margin-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+.win-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px) minmax(0,120px);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);transition:background .2s,padding .2s}
+.win-row:hover{background:rgba(255,255,255,.03);padding-inline:12px}
+.win-row .p{font:800 32px/1 var(--display)}
+.win-row .e{font:700 20px/1.15 var(--display);text-transform:uppercase}
+.win-row .w{color:var(--muted-d);font-size:15px}
+.win-row .t{font:700 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-align:right}
+@media(max-width:900px){.wins-grid{grid-template-columns:1fr}.trophy.main{grid-row:auto;min-height:520px}.win-row{grid-template-columns:minmax(0,1fr) auto}.win-row .w{grid-column:1}.win-row .t{grid-column:2;grid-row:1}}
+
+/* Sócios */
+.people{background:var(--black)}
+.people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.person{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);aspect-ratio:3/4.2}
+.person img{width:100%;height:100%;object-fit:cover;object-position:30% 30%;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
+.person:hover img{filter:none;transform:scale(1.03)}
+.person::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.95) 5%,rgba(8,9,11,0) 50%)}
+.person .in{position:absolute;inset:auto 0 0;padding:24px;z-index:1}
+.person .role{font:700 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.person h3{font-size:clamp(30px,2.6vw,40px);margin:10px 0 10px}
+.person p{font-size:14px;color:rgba(255,255,255,.72);line-height:1.45}
+.people .more{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--muted-d)}
+@media(max-width:1000px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.people-grid{grid-template-columns:1fr}.person{aspect-ratio:4/4.4}}
+
+/* Times */
+.teams{background:var(--paper);color:var(--ink)}
+.teams .sec-head p{color:var(--muted)}
+.teams .kicker{color:var(--accent)}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.team{background:#fff;padding:32px 28px 30px;position:relative;min-height:250px;display:flex;flex-direction:column;transition:background .3s,color .3s}
+.team::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--c);transform-origin:left;transform:scaleX(.18);transition:transform .4s}
+.team:hover{background:var(--ink);color:#fff}
+.team:hover::before{transform:scaleX(1)}
+.team .pre{font:700 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.team h3{font-size:44px;margin:12px 0 auto}
+.team .hl{font-size:14px;color:var(--muted);line-height:1.45;margin-top:28px}
+.team:hover .hl{color:var(--muted-d)}
+.team .ig{font-size:13px;font-weight:600;margin-top:14px;color:var(--c)}
+@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.team-grid{grid-template-columns:1fr}.team{min-height:0}}
+
+/* Estrutura */
+.machine{background:var(--black-2)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pillar{border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:36px 32px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0));transition:border-color .3s}
+.pillar:hover{border-color:rgba(199,31,38,.7)}
+.pillar svg{width:36px;height:36px;color:var(--accent);margin-bottom:28px}
+.pillar h3{font-size:32px;margin-bottom:12px}
+.pillar p{color:var(--muted-d);font-size:16px}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+/* SambaFlix */
+.flix{position:relative;background:var(--accent);overflow:hidden;isolation:isolate}
+.flix::before{content:"";position:absolute;right:-8%;top:50%;width:min(720px,70vw);aspect-ratio:1;transform:translateY(-50%);background:url("assets/brand-mark.png") center/contain no-repeat;opacity:.12;z-index:-1;filter:brightness(0)}
+.flix .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
+.flix h2{font-size:clamp(48px,6.6vw,100px)}
+.flix .kicker{color:#fff}.flix .kicker::before{background:#fff}
+.flix p{font-size:19px;color:rgba(255,255,255,.9);max-width:520px;margin-top:24px}
+.flix .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.flix .fig{background:rgba(8,9,11,.22);border-radius:var(--radius);padding:24px 18px}
+.flix .fig b{display:block;font:800 clamp(36px,3.6vw,52px)/1 var(--display)}
+.flix .fig span{font-size:14px;color:rgba(255,255,255,.85)}
+.flix .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.flix .btn-white{background:#fff;color:var(--ink)}
+@media(max-width:900px){.flix .wrap{grid-template-columns:1fr}}
+
+/* Imprensa */
+.press{padding:64px 0;background:var(--black);border-bottom:1px solid rgba(255,255,255,.08)}
+.press .wrap{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
+.press small{font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d)}
+.press ul{display:flex;flex-wrap:wrap;gap:20px 48px;list-style:none;margin:0;padding:0}
+.press li{font:800 26px/1 var(--display);text-transform:uppercase;color:rgba(255,255,255,.45);letter-spacing:.02em}
+
+/* Duas portas */
+.doors{background:var(--black)}
+.door-tabs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.door{text-align:left;font:inherit;color:inherit;border:1px solid rgba(255,255,255,.12);background:var(--card);border-radius:var(--radius);padding:36px;cursor:pointer;transition:border-color .3s,background .3s}
+.door[aria-selected=true]{border-color:var(--accent);background:linear-gradient(160deg,rgba(199,31,38,.22),var(--card) 60%)}
+.door h3{font-size:clamp(36px,3.6vw,56px)}
+.door p{color:var(--muted-d);margin-top:12px;max-width:44ch}
+.door .go{margin-top:24px;font:700 14px var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.panel{border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:var(--card);padding:clamp(28px,4vw,56px);display:grid;grid-template-columns:1fr 1.2fr;gap:56px}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(32px,3vw,46px);margin-bottom:20px}
+.panel ul.ck{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.panel ul.ck li{padding-left:30px;position:relative;color:rgba(255,255,255,.85)}
+.panel ul.ck li::before{content:"";position:absolute;left:0;top:9px;width:14px;height:8px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.panel .fine{font-size:13px;color:var(--muted-d);margin-top:24px;line-height:1.5}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{display:grid;gap:7px;font:600 13px var(--text);letter-spacing:.04em;text-transform:uppercase;color:var(--muted-d)}
+input,select,textarea{font:16px var(--text);color:#fff;background:var(--black-2);border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);padding:14px 16px;min-height:52px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+form .btn{grid-column:1/-1;margin-top:6px}
+.ok{grid-column:1/-1;font-size:14px;color:#fff;background:rgba(22,131,91,.25);border:1px solid #16835b;border-radius:var(--radius);padding:14px 16px}
+@media(max-width:900px){.panel{grid-template-columns:1fr}.door-tabs{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--black-2);padding:72px 0 40px;border-top:1px solid rgba(255,255,255,.08)}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.ft img{height:52px;width:auto;margin-bottom:20px}
+.ft p{color:var(--muted-d);font-size:15px;max-width:320px}
+.ft h4{font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;margin:0 0 18px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft a{color:var(--muted-d);font-size:15px}.ft a:hover{color:#fff}
+.legal{margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+@media(max-width:800px){.ft{grid-template-columns:1fr 1fr}}
+
+/* Revelar ao rolar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ===== Ajustes v2: O Samba com imagens + destaques com ícones ===== */
+.manifesto{position:relative;overflow:hidden;isolation:isolate}
+.manifesto::before{content:"SAMBA";position:absolute;left:-2vw;bottom:-5vw;z-index:-1;font:900 28vw/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none}
+.mf{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
+.manifesto .mf .big{max-width:none}
+.mf-lead{font-size:19px;color:var(--muted-d);max-width:520px;margin-top:28px}
+.mf-media{position:relative;aspect-ratio:1/1.05}
+.mf-media img{position:absolute;object-fit:cover;border-radius:var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.mf-media .m1{left:0;top:0;width:80%;height:76%}
+.mf-media .m2{right:0;bottom:0;width:54%;height:52%;border:6px solid var(--black)}
+.mf-badge{position:absolute;left:-20px;bottom:10%;background:var(--accent);padding:18px 22px;border-radius:var(--radius);box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.mf-badge b{display:block;font:800 48px/1 var(--display)}
+.mf-badge span{font:600 12px/1.3 var(--text);text-transform:uppercase;letter-spacing:.1em}
+.manifesto .cols{gap:20px;border-top:0;padding-top:0;margin-top:96px}
+.feat{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:36px 32px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(199,31,38,.6)}
+.feat::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(199,31,38,.28),transparent 70%);pointer-events:none}
+.feat .ico{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:rgba(199,31,38,.12);border:1px solid rgba(199,31,38,.5);margin-bottom:28px}
+.feat .ico svg{width:30px;height:30px;color:var(--accent)}
+.manifesto .feat h3{font-size:34px}
+@media(max-width:900px){.mf{grid-template-columns:1fr;gap:56px}.mf-media{width:100%;max-width:560px}.mf-badge{left:0}.manifesto .cols{margin-top:64px;grid-template-columns:1fr}}
+
+/* ===== Ajustes v2: mobile ===== */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(8,9,11,.94);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.1);transform:translateY(110%);transition:transform .3s}
+.mbar.show{transform:none}
+.mbar .btn{flex:1;height:48px;padding:0 12px;font-size:13px}
+body.lock{overflow:hidden}
+body.lock .mbar{display:none!important}
+@media(max-width:700px){
+  .wrap{width:min(var(--max),100% - 32px)}
+  section{padding:72px 0}
+  .hdr .wrap{height:68px}.hdr .logo img{height:38px}
+  .hdr.open .nav{inset:68px 0 0;overflow-y:auto}
+  .hero .wrap{padding:120px 0 56px}
+  .hero h1{font-size:clamp(48px,15vw,72px)}
+  .hero p.lead{margin:20px 0 28px;font-size:17px}
+  .sec-head{margin-bottom:36px;gap:16px}
+  .sec-head h2{font-size:clamp(40px,12vw,56px)}
+  .manifesto .big{font-size:clamp(34px,10.5vw,48px)}
+  .mf-lead{font-size:17px}
+  .mf-badge{padding:14px 16px}.mf-badge b{font-size:36px}
+  .feat{padding:26px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:start}
+  .feat .ico{width:52px;height:52px;margin:0;grid-row:span 2}.feat .ico svg{width:24px;height:24px}
+  .manifesto .feat h3{font-size:28px;margin:4px 0 0}
+  .trophy.main{min-height:440px}.trophy{min-height:260px}.trophy .in{padding:22px}
+  .win-row{padding:18px 0;gap:6px 16px}.win-row:hover{padding-inline:0}.win-row .p{font-size:26px}.win-row .e{font-size:17px}
+  .people-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
+  .people-grid::-webkit-scrollbar{display:none}
+  .person{flex:0 0 80%;scroll-snap-align:start;aspect-ratio:3/4}
+  .person img{filter:none}
+  .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{padding:22px 18px;min-height:0}.team h3{font-size:30px}.team .hl{font-size:13px;margin-top:16px}
+  .pillar{padding:24px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+  .pillar svg{margin:2px 0 0;grid-row:span 2;width:30px;height:30px}.pillar h3{font-size:26px;margin:0}
+  .flix .figs{gap:8px}.flix .fig{padding:16px 12px}.flix .fig b{font-size:30px}.flix .fig span{font-size:12px}
+  .flix .ctas .btn{flex:1 1 100%}
+  .press{padding:40px 0}.press .wrap{gap:20px}.press ul{gap:12px 24px}.press li{font-size:20px}
+  .door{padding:24px}.panel{padding:24px 20px;gap:32px}
+  .ft{gap:32px}.ft>div:first-child{grid-column:1/-1}
+  .legal{flex-direction:column}
+  body{padding-bottom:76px}
+  .mbar{display:flex}
+}
+@media(max-width:380px){.team-grid{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Samba Poker Team, início"><img src="assets/samba-logo.png" alt="Samba Poker Team" width="155" height="53"></a>
+    <nav class="nav" id="nav">
+      <a href="#samba">O Samba</a>
+      <a href="#conquistas">Conquistas</a>
+      <a href="#pessoas">Pessoas</a>
+      <a href="#times">Times</a>
+      <a href="#sambaflix">SambaFlix</a>
+      <div class="m-cta">
+        <a class="btn btn-red" href="#portas" data-door="jogar">Jogue no Samba</a>
+        <a class="btn btn-ghost" href="#portas" data-door="investir">Invista no Samba</a>
+      </div>
+    </nav>
+    <div class="lang" aria-label="Idioma"><b>PT</b><span>EN</span><span>ES</span></div>
+    <div class="hdr-cta">
+      <a class="btn btn-ghost" href="#portas" data-door="investir">Investir</a>
+      <a class="btn btn-red" href="#portas" data-door="jogar">Jogue no Samba</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- HERO -->
+<section class="hero" aria-label="Apresentação">
+  <div class="hero-bg"><img src="assets/news-kelvin.jpg" alt="Kelvin Kerber com o troféu do 250K Super High Roller do BSOP Millions" fetchpriority="high"></div>
+  <div class="wrap">
+    <div class="kicker">Samba Poker Team · desde 2013</div>
+    <h1>O maior time de poker do <em>Brasil</em></h1>
+    <p class="lead">Formamos e reunimos os jogadores que vencem os maiores torneios do mundo. Oito times, coaches de elite e uma estrutura feita para quem joga para ganhar.</p>
+    <div class="ctas">
+      <a class="btn btn-red" href="#portas" data-door="jogar">Quero jogar no Samba</a>
+      <a class="btn btn-ghost" href="#portas" data-door="investir">Quero investir</a>
+    </div>
+  </div>
+  <div class="caption"><b>Kelvin Kerber</b>Campeão do 250K Super High Roller, BSOP Millions 2026</div>
+</section>
+
+<!-- NÚMEROS -->
+<div class="stats" aria-label="O Samba em números">
+  <div class="wrap">
+    <div class="stat rv"><div class="n"><span data-count="13">13</span></div><div class="l">anos de história, desde 2013</div></div>
+    <div class="stat rv"><div class="n"><span data-count="8">8</span></div><div class="l">times em um só ecossistema</div></div>
+    <div class="stat rv"><div class="n" data-count="12">12</div><div class="l">head coaches no time principal</div></div>
+    <div class="stat rv"><div class="n"><span data-count="3000" data-sep>3.000</span>+</div><div class="l">aulas em vídeo no SambaFlix</div></div>
+    <div class="stat rv tbd"><div class="n">000<span>+</span></div><div class="l">jogadores no time</div><div class="tbd-note">Número oficial a confirmar</div></div>
+    <div class="stat rv tbd"><div class="n">US$ 00<span>M</span></div><div class="l">em prêmios conquistados</div><div class="tbd-note">Número oficial a confirmar</div></div>
+  </div>
+</div>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="samba">
+  <div class="wrap">
+    <div class="kicker">O Samba</div>
+    <div class="mf">
+      <div>
+        <p class="big rv">Não somos um grupo de jogadores <span>Somos uma máquina de formar campeões</span></p>
+        <p class="mf-lead rv">Desde 2013, o Samba transforma talento em resultado: do primeiro grind à mesa final dos maiores torneios do mundo.</p>
+      </div>
+      <div class="mf-media rv">
+        <img class="m1" src="assets/news-kovalski.jpg" alt="Fabiano Kovalski, sócio e head coach do Samba" loading="lazy">
+        <img class="m2" src="assets/news-felipe.webp" alt="Felipe Boianovsky, sócio e head coach do Samba" loading="lazy">
+        <div class="mf-badge"><b>2013</b><span>ano de fundação</span></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div><h3>Elite técnica</h3><p>Sócios e head coaches com títulos no BSOP, WCOOP, SCOOP e LAPT orientam cada jogador de perto.</p></div>
+      <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17.5l9 5 9-5"/></svg></div><h3>Estrutura completa</h3><p>Coaching, conteúdo, bankroll, metas, apoio psicológico e tecnologia. Tudo dentro de casa.</p></div>
+      <div class="feat rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Escala</h3><p>Oito times com identidade própria, presença no Brasil e na América Latina e conteúdo em três idiomas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONQUISTAS -->
+<section class="wins" id="conquistas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Hall de conquistas</div><h2>Títulos que falam por nós</h2></div>
+      <p>Do BSOP Millions ao WCOOP, os jogadores do Samba estão nas mesas finais que importam.</p>
+    </div>
+    <div class="wins-grid">
+      <article class="trophy main rv">
+        <img src="assets/news-bernardo-lapt.webp" alt="Bernardo Soares, campeão do Main Event do LAPT Grand Final" loading="lazy">
+        <div class="in">
+          <span class="tag" style="--c:var(--resenha)"><i></i>Samba Resenha · 2024</span>
+          <div class="prize">R$ 673 mil</div>
+          <div class="ev">Campeão do Main Event LAPT Grand Final</div>
+          <div class="who">Bernardo Soares · 656 entradas, BSOP Millions</div>
+        </div>
+      </article>
+      <article class="trophy rv">
+        <img src="assets/news-jessi-enjoy.jpg" alt="Jessi Galvane na Final Milionária do Enjoy Poker Tour" loading="lazy">
+        <div class="in">
+          <span class="tag" style="--c:var(--pagodinho)"><i></i>Samba Pagodinho · 2025</span>
+          <div class="prize">US$ 182 mil</div>
+          <div class="ev">Vice da Final Milionária, Enjoy Poker Tour</div>
+          <div class="who">Jessi Galvane</div>
+        </div>
+      </article>
+      <article class="trophy rv">
+        <img src="assets/news-simone-wsopc.jpg" alt="Simone Alves com o anel da WSOP Circuit" loading="lazy">
+        <div class="in">
+          <span class="tag" style="--c:var(--rock)"><i></i>Samba Rock · 2024</span>
+          <div class="prize">US$ 148 mil</div>
+          <div class="ev">Anel da WSOP Circuit, Million$ Mini Main</div>
+          <div class="who">Simone Alves</div>
+        </div>
+      </article>
+    </div>
+    <div class="win-list" id="winList"></div>
+  </div>
+</section>
+
+<!-- PESSOAS -->
+<section class="people" id="pessoas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Os sócios</div><h2>Quem comanda o jogo</h2></div>
+      <p>Jogadores de alto nível que dividem a mesa, o estudo e a gestão do time.</p>
+    </div>
+    <div class="people-grid">
+      <article class="person rv"><img src="assets/coaches/395.jpg" alt="Kelvin Kerber" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Kelvin Kerber</h3><p>Campeão do 250K Super High Roller do BSOP Millions 2026.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/396.jpg" alt="Pedro Padilha" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Pedro Padilha</h3><p>Vice no WCOOP #73-H e presença constante nas grandes séries online.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/392.jpg" alt="Fabiano Kovalski" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/3616.jpg" alt="Felipe Boianovsky" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
+    </div>
+    <div class="more"><span>Mais 8 head coaches no time principal e coaches dedicados em cada time.</span><a class="btn btn-ghost" href="#times">Conhecer os times</a></div>
+  </div>
+</section>
+
+<!-- TIMES -->
+<section class="teams" id="times">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Ecossistema Samba</div><h2>Oito times, uma só força</h2></div>
+      <p>Cada time tem identidade, coaches e comunidade próprios. Todos com a estrutura e o padrão Samba.</p>
+    </div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+</section>
+
+<!-- ESTRUTURA -->
+<section class="machine" id="estrutura">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">A estrutura</div><h2>Tudo que um campeão precisa</h2></div>
+      <p>O jogador se concentra em jogar e evoluir. O resto é com a gente.</p>
+    </div>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<!-- SAMBAFLIX -->
+<section class="flix" id="sambaflix">
+  <div class="wrap">
+    <div>
+      <div class="kicker">SambaFlix</div>
+      <h2>A maior biblioteca de poker do time</h2>
+      <p>Anos de aulas, reviews e mesas finais comentadas pelos coaches do Samba. Comece grátis com uma seleção de vídeos abertos.</p>
+      <div class="ctas">
+        <a class="btn btn-white" href="https://sambaflix.com/inscricao" target="_blank" rel="noopener">Criar conta grátis</a>
+        <a class="btn btn-ghost" href="https://sambaflix.com" target="_blank" rel="noopener">Entrar no SambaFlix</a>
+      </div>
+    </div>
+    <div class="figs">
+      <div class="fig rv"><b>3.000+</b><span>vídeos no acervo</span></div>
+      <div class="fig rv"><b>Free</b><span>seleção aberta a todos</span></div>
+      <div class="fig rv"><b>3</b><span>idiomas: PT, EN, ES</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPRENSA -->
+<div class="press" aria-label="Visto em">
+  <div class="wrap">
+    <small>Visto em</small>
+    <ul><li>CódigoPoker</li><li>SuperPoker</li><li>Mundo Poker</li><li>PokerNews</li><li>PokerLife</li><li>PokerPT</li></ul>
+  </div>
+</div>
+
+<!-- DUAS PORTAS -->
+<section class="doors" id="portas">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="kicker">Seu próximo passo</div><h2>Faça parte do Samba</h2></div>
+    </div>
+    <div class="door-tabs" role="tablist">
+      <button class="door" role="tab" id="t-jogar" aria-controls="p-jogar" aria-selected="true">
+        <h3>Jogue no Samba</h3><p>Para jogadores que querem evoluir com os melhores e disputar os maiores torneios.</p><div class="go">Candidatar-se</div>
+      </button>
+      <button class="door" role="tab" id="t-investir" aria-controls="p-investir" aria-selected="false">
+        <h3>Invista no Samba</h3><p>Para quem quer conhecer o modelo do time e se aproximar de uma operação de alto nível.</p><div class="go">Falar com o time</div>
+      </button>
+    </div>
+
+    <div class="panel" id="p-jogar" role="tabpanel" aria-labelledby="t-jogar">
+      <div>
+        <h3>O que você recebe</h3>
+        <ul class="ck">
+          <li>Coaching e acompanhamento com head coaches</li>
+          <li>Acesso ao acervo completo do SambaFlix</li>
+          <li>Gestão de bankroll e grade de torneios</li>
+          <li>Rotina, metas e apoio psicológico</li>
+          <li>Suporte de tecnologia e segurança digital</li>
+          <li>Um time inteiro jogando a seu lado</li>
+        </ul>
+        <p class="fine">Analisamos cada candidatura e entramos em contato com quem tiver o perfil dos nossos times.</p>
+      </div>
+      <form id="f-jogar" novalidate>
+        <label>Nome<input id="j-nome" name="nome" autocomplete="name" required></label>
+        <label>WhatsApp<input id="j-wpp" name="whatsapp" type="tel" autocomplete="tel" required></label>
+        <label class="full">E-mail<input id="j-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Nick principal<input id="j-nick" name="nick"></label>
+        <label>Modalidade<select id="j-mod" name="modalidade"><option>MTT online</option><option>MTT live</option><option>Cash game</option><option>Online e live</option></select></label>
+        <label class="full">Conte sobre seu jogo<textarea id="j-msg" name="mensagem" placeholder="Salas, ABI médio, resultados e o que você busca no Samba"></textarea></label>
+        <button class="btn btn-red" type="submit">Enviar candidatura</button>
+      </form>
+    </div>
+
+    <div class="panel" id="p-investir" role="tabpanel" aria-labelledby="t-investir" hidden>
+      <div>
+        <h3>Uma operação de alto nível</h3>
+        <ul class="ck">
+          <li>Mais de uma década de história</li>
+          <li>Oito times e coaches de elite</li>
+          <li>Processos de formação e acompanhamento</li>
+          <li>Contato direto com os sócios</li>
+        </ul>
+        <p class="fine">Poker envolve risco e variância. Esta página não constitui oferta de investimento nem promessa de retorno. Os detalhes são tratados diretamente com o time.</p>
+      </div>
+      <form id="f-investir" novalidate>
+        <label>Nome<input id="i-nome" name="nome" autocomplete="name" required></label>
+        <label>Empresa (opcional)<input id="i-emp" name="empresa" autocomplete="organization"></label>
+        <label>E-mail<input id="i-email" name="email" type="email" autocomplete="email" required></label>
+        <label>Telefone<input id="i-tel" name="telefone" type="tel" autocomplete="tel"></label>
+        <label class="full">Mensagem<textarea id="i-msg" name="mensagem" placeholder="Conte um pouco sobre você e seu interesse no Samba"></textarea></label>
+        <button class="btn btn-red" type="submit">Quero conversar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="assets/samba-logo.png" alt="Samba Poker Team"><p>O maior time de poker do Brasil. Desde 2013 formando os jogadores que vencem os maiores torneios do mundo.</p></div>
+      <div><h4>Samba</h4><ul><li><a href="#samba">O Samba</a></li><li><a href="#conquistas">Conquistas</a></li><li><a href="#pessoas">Pessoas</a></li><li><a href="#estrutura">Estrutura</a></li><li><a href="#sambaflix">SambaFlix</a></li></ul></div>
+      <div><h4>Times</h4><ul id="ftTeams"></ul></div>
+      <div><h4>Acompanhe</h4><ul><li><a href="https://instagram.com/sambapoker" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@sambapoker" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.twitch.tv/sambapoker" target="_blank" rel="noopener">Twitch</a></li><li><a href="https://sambaflix.com" target="_blank" rel="noopener">SambaFlix</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Samba Poker Team</span><span>Jogue com responsabilidade. Proibido para menores de 18 anos.</span></div>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-ghost" href="#portas" data-door="investir">Investir</a><a class="btn btn-red" href="#portas" data-door="jogar">Jogue no Samba</a></div>
+
+<script>
+{
+  // ===== Dados (vindos do site atual) =====
+  const teams = [
+    {n:"Samba", c:"var(--samba)", ig:"@sambapoker", hl:"Kelvin Kerber, campeão do 250K do BSOP Millions"},
+    {n:"Hop", c:"var(--hop)", ig:"@sambahop", hl:"Felipe Salgado, campeão do Bounty Hunters Main Event: US$ 40 mil"},
+    {n:"Inside", c:"var(--inside)", ig:"@insidesamba", hl:"Daniel Camacho, campeão do CoinMillion: US$ 119,5 mil"},
+    {n:"Latam", c:"var(--latam)", ig:"@sambapokerlatam", hl:"Luís Dono, 4º no GGMillion$ High Roller: CA$ 140 mil"},
+    {n:"Pagodinho", c:"var(--pagodinho)", ig:"@sambapoker", hl:"Jessi Galvane, vice da Final Milionária: US$ 182 mil"},
+    {n:"Resenha", c:"var(--resenha)", ig:"@sambaresenhateam", hl:"Bernardo Soares, campeão do LAPT Grand Final: R$ 673 mil"},
+    {n:"Rock", c:"var(--rock)", ig:"@sambarockteam", hl:"Simone Alves, anel da WSOP Circuit: US$ 148 mil"},
+    {n:"Dono", c:"var(--dono)", ig:"@sambapoker", hl:"Luís Dono, campeão do SCOOP 102-H: US$ 88,8 mil"}
+  ];
+  const wins = [
+    {p:"R$ 232 mil", e:"Campeão do NLH 6-Handed, BSOP Millions", w:"Diego Menescal · 2021", t:"Rock", c:"var(--rock)"},
+    {p:"US$ 119,5 mil", e:"Campeão do CoinMillion", w:"Daniel Camacho · 2026", t:"Inside", c:"var(--inside)"},
+    {p:"US$ 88,8 mil", e:"Campeão do SCOOP 102-H", w:"Luís Dono · 2022", t:"Dono", c:"var(--dono)"},
+    {p:"US$ 68,3 mil", e:"Vice do Sunday Million", w:"Robson Wasem · 2025", t:"Pagodinho", c:"var(--pagodinho)"},
+    {p:"US$ 48,6 mil", e:"Campeão do SCOOP 80-M", w:"Vinicius Perri · 2022", t:"Resenha", c:"var(--resenha)"},
+    {p:"US$ 42 mil", e:"Campeão do Zodiac Mystery Bounty King", w:"Bruno Claudino · 2026", t:"Pagodinho", c:"var(--pagodinho)"},
+    {p:"US$ 40,2 mil", e:"Campeão do Bounty Hunters Main Event", w:"Felipe Salgado · 2022", t:"Hop", c:"var(--hop)"},
+    {p:"US$ 36,5 mil", e:"Campeão do WCOOP 22-M", w:"Luís Dono · 2024", t:"Latam", c:"var(--latam)"}
+  ];
+  const ic = {
+    coach:'<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M7 10.5V15c0 1.7 2.2 3 5 3s5-1.3 5-3v-4.5"/>',
+    play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/>',
+    bank:'<path d="M3 21h18M4 10h16M12 3l8 5H4l8-5z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
+    goal:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+    mind:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>',
+    tech:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'
+  };
+  const pillars = [
+    ["coach","Coaching de elite","Discussão de mãos, reviews e acompanhamento próximo com os head coaches do time."],
+    ["play","Conteúdo sem fim","Mais de 3.000 aulas no SambaFlix, do pré-flop às decisões de mesa final."],
+    ["bank","Bankroll e grade","Gestão de bankroll e grade de torneios planejadas para cada jogador."],
+    ["goal","Rotina e metas","Objetivos claros e acompanhamento constante da evolução."],
+    ["mind","Apoio psicológico","Atenção à mente e aos desafios da rotina de alto rendimento."],
+    ["tech","Tecnologia e segurança","Time de TI dedicado a proteger contas, dispositivos e o ambiente de jogo."]
+  ];
+
+  const $ = s => document.querySelector(s);
+  $("#teamGrid").innerHTML = teams.map(t => `<a class="team rv" href="#times" style="--c:${t.c}"><div class="pre">Samba</div><h3>${t.n}</h3><p class="hl">${t.hl}</p><div class="ig">${t.ig}</div></a>`).join("");
+  $("#ftTeams").innerHTML = teams.slice(1).map(t => `<li><a href="#times">Samba ${t.n}</a></li>`).join("");
+  $("#winList").innerHTML = wins.map(w => `<div class="win-row rv" style="--c:${w.c}"><div class="p">${w.p}</div><div class="e">${w.e}</div><div class="w">${w.w}</div><div class="t">Samba ${w.t}</div></div>`).join("");
+  $("#pillars").innerHTML = pillars.map(([i,h,p]) => `<div class="pillar rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+  // Header sólido ao rolar + menu mobile
+  const hdr = $("#hdr"), burger = $("#burger"), mbar = $("#mbar");
+  const onScroll = () => { hdr.classList.toggle("solid", scrollY > 40); mbar.classList.toggle("show", scrollY > innerHeight * .8); };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  burger.addEventListener("click", () => { const o = hdr.classList.toggle("open"); burger.setAttribute("aria-expanded", o); document.body.classList.toggle("lock", o); });
+  document.querySelectorAll(".nav a").forEach(a => a.addEventListener("click", () => { hdr.classList.remove("open"); burger.setAttribute("aria-expanded", false); document.body.classList.remove("lock"); }));
+
+  // Portas: Jogar / Investir
+  const tabs = {jogar:[$("#t-jogar"),$("#p-jogar")], investir:[$("#t-investir"),$("#p-investir")]};
+  const pick = k => Object.entries(tabs).forEach(([n,[t,p]]) => { t.setAttribute("aria-selected", n===k); p.hidden = n!==k; });
+  tabs.jogar[0].addEventListener("click", () => pick("jogar"));
+  tabs.investir[0].addEventListener("click", () => pick("investir"));
+  document.querySelectorAll("[data-door]").forEach(a => a.addEventListener("click", () => pick(a.dataset.door)));
+
+  // Formulários (ainda sem destino: ligar ao canal oficial)
+  document.querySelectorAll("form").forEach(f => f.addEventListener("submit", e => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll("[required]")].find(i => !i.value.trim() || (i.type==="email" && !/^\S+@\S+\.\S+$/.test(i.value)));
+    if (bad) { bad.focus(); bad.style.borderColor = "var(--accent)"; return; }
+    f.querySelector(".ok")?.remove();
+    f.insertAdjacentHTML("beforeend", '<p class="ok">Recebemos seus dados. Versão de demonstração: o envio ainda será ligado ao canal oficial do time.</p>');
+    f.reset();
+  }));
+
+  // Revelar ao rolar + contadores
+  const fmt = n => n.toLocaleString("pt-BR");
+  const count = el => {
+    const end = +el.dataset.count, t0 = performance.now(), d = 1400;
+    const step = t => { const k = Math.min(1,(t-t0)/d), v = Math.round(end*(1-(1-k)**3)); el.textContent = fmt(v); if (k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    if (!reduce) e.target.querySelectorAll("[data-count]").forEach(count);
+    io.unobserve(e.target);
+  }), {threshold:.15});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
