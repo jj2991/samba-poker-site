@@ -570,7 +570,7 @@ body.lock .mbar{display:none!important}
 <!-- SAMBAFLIX -->
 <section class="nf" id="sambaflix">
   <div class="nf-bill">
-    <img src="assets/youtube/youtube-UgncaKtbye8.jpg" alt="Review de mesa final com Kelvin Kerber e Pedro Padilha" loading="lazy">
+    <img src="https://i.ytimg.com/vi/UgncaKtbye8/maxresdefault.jpg" alt="Review de mesa final com Kelvin Kerber e Pedro Padilha" loading="lazy">
     <div class="wrap">
       <div class="nf-logo">SambaFlix</div>
       <div class="nf-tag"><b>Aula</b>Em destaque no SambaFlix</div>
@@ -733,8 +733,8 @@ body.lock .mbar{display:none!important}
 
   const hcs = [
     ["Kelvin Kerber","coaches/395.jpg"],["Pedro Padilha","coaches/396.jpg"],["Fabiano Kovalski","coaches/392.jpg"],["Felipe Boianovsky","coaches/3616.jpg"],
-    ["Gabriel Tavares","hc/gabriel-tavares.png"],["Guilherme Carmo","hc/guilherme-carmo.png"],["Lucas Rocha","hc/lucas-rocha.jpg"],["Peter Patrício","hc/peter-patricio.jpg"],
-    ["Rafael Eltz","hc/rafael-eltz.png"],["Daniel Camel","hc/daniel-camel.png"],["Helio Neves","hc/helio-neves.png"],["Allan Sheik","hc/allan-sheik.jpg"]
+    ["Gabriel Tavares","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_6a4b681bfe4d42f6befacb57e410df5e_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Guilherme Carmo","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_610793d66cf64d87ad52dc11cd12179c_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Lucas Rocha","https://samba.poker/wp-content/uploads/elementor/thumbs/ART_8559-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"],["Peter Patrício","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_a60adf0dce2c443aa23df6fde1493bfdf003-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"],
+    ["Rafael Eltz","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_99420fe8286f4e6b81e92444ee8f766e_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Daniel Camel","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_b8a44e85f0d34ee5ba66254dca8bcf5c_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Helio Neves","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_1838ae4e92cf4d35a986c1f2572ccda9_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Allan Sheik","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_0e312b8c81fe4855bdf3e0e193a5cd83f003-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"]
   ];
   const steps = [
     ["Inscrição",["Desbloqueie seu Sharkscope","Preencha o formulário","Entrevista"]],
@@ -759,10 +759,10 @@ body.lock .mbar{display:none!important}
   const cats = ["Pré-flop","Pós-flop","ICM","Mesas finais","Reviews de torneios","Mindset"];
 
   const $ = s => document.querySelector(s);
-  $("#hcStrip").innerHTML = hcs.map(([n,f]) => `<figure class="rv"><img src="assets/${f}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
+  $("#hcStrip").innerHTML = hcs.map(([n,f]) => `<figure class="rv"><img src="${f.startsWith("http")?f:"assets/"+f}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
   $("#steps").innerHTML = steps.map(([h,li],i) => `<div class="step rv"><div class="sn">${i+1}</div><h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
   $("#faq").innerHTML = `<h4>Perguntas sobre a seleção</h4>` + faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
-  $("#nfTrack").innerHTML = vids.map(([id,k,tt,who,du]) => `<a class="nf-card" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="assets/youtube/youtube-${id}.jpg" alt="${tt}" loading="lazy"><span class="du">${du}</span></div><div class="bd"><div class="k">${k}</div><div class="tt">${tt}</div><div class="who">${who}</div></div></a>`).join("");
+  $("#nfTrack").innerHTML = vids.map(([id,k,tt,who,du]) => `<a class="nf-card" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${tt}" loading="lazy"><span class="du">${du}</span></div><div class="bd"><div class="k">${k}</div><div class="tt">${tt}</div><div class="who">${who}</div></div></a>`).join("");
   $("#nfCats").innerHTML = cats.map(c => `<a class="nf-cat" href="https://sambaflix.com" target="_blank" rel="noopener">${c}</a>`).join("");
   document.querySelectorAll(".nf-arrows button").forEach(b => b.addEventListener("click", () => { const tr = $("#nfTrack"); tr.scrollBy({left: tr.clientWidth * .8 * +b.dataset.dir, behavior:"smooth"}); }));
   $("#teamGrid").innerHTML = teams.map(t => `<a class="team rv" href="#times" style="--c:${t.c}"><div class="pre">Samba</div><h3>${t.n}</h3><p class="hl">${t.hl}</p>${t.co?`<p class="co">${t.co}</p>`:""}<div class="ig">${t.ig}</div></a>`).join("");
