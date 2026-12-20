@@ -7,7 +7,7 @@
 <meta name="description" content="Desde 2013, o Samba forma e reúne os jogadores que vencem os maiores torneios de poker do mundo. Oito times, coaches de elite e estrutura completa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ===== Tokens (identidade visual do site atual) ===== */
 :root{
@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--black);color:var(--white);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{text-wrap:balance;font-family:var(--display);font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h1,h2,h3{text-wrap:balance;font-family:var(--display);font-weight:600;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 p{margin:0}
 .wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
 .kicker{font:700 14px/1 var(--text);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -58,7 +58,7 @@ p{margin:0}
   .nav,.hdr-cta,.lang{display:none}.burger{display:grid;place-items:center}
   .hdr.open{background:var(--black)}
   .hdr.open .nav{display:flex;position:fixed;inset:80px 0 0;flex-direction:column;gap:0;background:var(--black);padding:16px 24px}
-  .hdr.open .nav a{font:800 34px/1 var(--display);padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .hdr.open .nav a{font:600 34px/1 var(--display);padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
   .hdr.open .nav .m-cta{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 }
 .nav .m-cta{display:none}
@@ -85,7 +85,7 @@ p{margin:0}
 .stats .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .stat{padding:44px 20px;border-left:1px solid rgba(255,255,255,.08)}
 .stat:first-child{border-left:0;padding-left:0}
-.stat .n{font:800 clamp(44px,4.6vw,72px)/1 var(--display);letter-spacing:-.01em}
+.stat .n{font:600 clamp(44px,4.6vw,72px)/1 var(--display);letter-spacing:-.01em}
 .stat .n span{color:var(--accent)}
 .stat .l{font-size:14px;color:var(--muted-d);margin-top:10px;line-height:1.35}
 @media(max-width:1000px){.stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(4){border-left:0;padding-left:0}.stat{border-top:1px solid rgba(255,255,255,.08)}.stat:nth-child(-n+3){border-top:0}}
@@ -99,7 +99,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 
 /* Manifesto */
 .manifesto{background:var(--black)}
-.manifesto .big{font:800 clamp(38px,5.6vw,84px)/1 var(--display);text-transform:uppercase;max-width:18ch}
+.manifesto .big{font:600 clamp(38px,5.6vw,84px)/1 var(--display);text-transform:uppercase;max-width:18ch}
 .manifesto .big span{color:rgba(255,255,255,.28)}
 .manifesto .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:72px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
 .manifesto h3{font-size:30px;margin-bottom:12px}
@@ -115,17 +115,17 @@ section{padding:clamp(88px,11vw,150px) 0}
 .trophy::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,9,11,.95) 10%,rgba(8,9,11,.2) 65%)}
 .trophy .in{padding:28px}
 .trophy.main{grid-row:span 2;min-height:640px}
-.trophy .prize{font:800 clamp(40px,4.4vw,68px)/1 var(--display)}
+.trophy .prize{font:600 clamp(40px,4.4vw,68px)/1 var(--display)}
 .trophy.main .prize{font-size:clamp(56px,6.6vw,104px)}
-.trophy .ev{font:700 22px/1.1 var(--display);text-transform:uppercase;margin:8px 0 10px}
+.trophy .ev{font:600 22px/1.1 var(--display);text-transform:uppercase;margin:8px 0 10px}
 .trophy .who{font-size:15px;color:rgba(255,255,255,.75)}
 .tag{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;background:rgba(8,9,11,.7);border:1px solid rgba(255,255,255,.14);padding:7px 10px;border-radius:4px;margin-bottom:16px}
 .tag i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--accent))}
 .win-list{margin-top:20px;border-top:1px solid rgba(255,255,255,.1)}
 .win-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) minmax(0,220px) minmax(0,120px);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.1);transition:background .2s,padding .2s}
 .win-row:hover{background:rgba(255,255,255,.03);padding-inline:12px}
-.win-row .p{font:800 32px/1 var(--display)}
-.win-row .e{font:700 20px/1.15 var(--display);text-transform:uppercase}
+.win-row .p{font:600 32px/1 var(--display)}
+.win-row .e{font:600 20px/1.15 var(--display);text-transform:uppercase}
 .win-row .w{color:var(--muted-d);font-size:15px}
 .win-row .t{font:700 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--c);text-align:right}
 @media(max-width:900px){.wins-grid{grid-template-columns:1fr}.trophy.main{grid-row:auto;min-height:520px}.win-row{grid-template-columns:minmax(0,1fr) auto}.win-row .w{grid-column:1}.win-row .t{grid-column:2;grid-row:1}}
@@ -181,7 +181,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .flix p{font-size:19px;color:rgba(255,255,255,.9);max-width:520px;margin-top:24px}
 .flix .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .flix .fig{background:rgba(8,9,11,.22);border-radius:var(--radius);padding:24px 18px}
-.flix .fig b{display:block;font:800 clamp(36px,3.6vw,52px)/1 var(--display)}
+.flix .fig b{display:block;font:600 clamp(36px,3.6vw,52px)/1 var(--display)}
 .flix .fig span{font-size:14px;color:rgba(255,255,255,.85)}
 .flix .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .flix .btn-white{background:#fff;color:var(--ink)}
@@ -192,7 +192,7 @@ section{padding:clamp(88px,11vw,150px) 0}
 .press .wrap{display:flex;align-items:center;gap:48px;flex-wrap:wrap}
 .press small{font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-d)}
 .press ul{display:flex;flex-wrap:wrap;gap:20px 48px;list-style:none;margin:0;padding:0}
-.press li{font:800 26px/1 var(--display);text-transform:uppercase;color:rgba(255,255,255,.45);letter-spacing:.02em}
+.press li{font:600 26px/1 var(--display);text-transform:uppercase;color:rgba(255,255,255,.45);letter-spacing:.02em}
 
 /* Duas portas */
 .doors{background:var(--black)}
@@ -237,7 +237,7 @@ footer{background:var(--black-2);padding:72px 0 40px;border-top:1px solid rgba(2
 
 /* ===== Ajustes v2: O Samba com imagens + destaques com ícones ===== */
 .manifesto{position:relative;overflow:hidden;isolation:isolate}
-.manifesto::before{content:"SAMBA";position:absolute;left:-2vw;bottom:-5vw;z-index:-1;font:900 28vw/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none}
+.manifesto::before{content:"SAMBA";position:absolute;left:-2vw;bottom:-5vw;z-index:-1;font:600 28vw/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.06);pointer-events:none}
 .mf{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
 .manifesto .mf .big{max-width:none}
 .mf-lead{font-size:19px;color:var(--muted-d);max-width:520px;margin-top:28px}
@@ -246,7 +246,7 @@ footer{background:var(--black-2);padding:72px 0 40px;border-top:1px solid rgba(2
 .mf-media .m1{left:0;top:0;width:80%;height:76%}
 .mf-media .m2{right:0;bottom:0;width:54%;height:52%;border:6px solid var(--black)}
 .mf-badge{position:absolute;left:-20px;bottom:10%;background:var(--accent);padding:18px 22px;border-radius:var(--radius);box-shadow:0 20px 40px rgba(0,0,0,.4)}
-.mf-badge b{display:block;font:800 48px/1 var(--display)}
+.mf-badge b{display:block;font:600 48px/1 var(--display)}
 .mf-badge span{font:600 12px/1.3 var(--text);text-transform:uppercase;letter-spacing:.1em}
 .manifesto .cols{gap:20px;border-top:0;padding-top:0;margin-top:96px}
 .feat{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:36px 32px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
@@ -309,7 +309,7 @@ body.lock .mbar{display:none!important}
 .hc-strip figure{margin:0;text-align:center}
 .hc-strip img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid rgba(255,255,255,.12);background:var(--card);transition:border-color .3s,transform .3s}
 .hc-strip figure:hover img{border-color:var(--accent);transform:translateY(-4px)}
-.hc-strip figcaption{font:700 17px/1.15 var(--display);text-transform:uppercase;margin-top:12px}
+.hc-strip figcaption{font:600 17px/1.15 var(--display);text-transform:uppercase;margin-top:12px}
 .team .co{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:10px}
 .team:hover .co{color:var(--muted-d)}
 .career{background:var(--dark)}
@@ -322,7 +322,7 @@ body.lock .mbar{display:none!important}
 .lvl p{font-size:15px;color:rgba(255,255,255,.75);max-width:30ch}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
 .step{border-top:2px solid var(--accent);padding-top:22px}
-.sn{font:800 56px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.sn{font:600 56px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
 .step h3{font-size:28px;margin:10px 0 12px}
 .step ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .step li{color:var(--muted-d);font-size:15px;padding-left:16px;position:relative}
@@ -340,7 +340,7 @@ body.lock .mbar{display:none!important}
 .nf-bill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
 .nf-bill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.78) 38%,rgba(0,0,0,.1) 75%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 45%)}
 .nf-bill .wrap{padding:120px 0 56px}
-.nf-logo{font:900 clamp(44px,5vw,68px)/1 var(--display);color:var(--accent);text-transform:uppercase;letter-spacing:.01em}
+.nf-logo{font:600 clamp(44px,5vw,68px)/1 var(--display);color:var(--accent);text-transform:uppercase;letter-spacing:.01em}
 .nf-tag{display:flex;align-items:center;gap:10px;font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:24px 0 12px}
 .nf-tag b{background:var(--accent);color:#fff;padding:4px 7px;border-radius:3px;font-size:11px}
 .nf-bill h2{font-size:clamp(40px,5.4vw,80px);max-width:22ch}
@@ -368,10 +368,10 @@ body.lock .mbar{display:none!important}
 .nf-card .who{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
 .nf-cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
 .nf-cats::-webkit-scrollbar{display:none}
-.nf-cat{flex:0 0 auto;min-width:190px;padding:30px 24px;border-radius:6px;background:linear-gradient(135deg,#1c1c1e,#3a0b0f);border:1px solid rgba(255,255,255,.08);font:800 26px/1 var(--display);text-transform:uppercase;transition:border-color .3s}
+.nf-cat{flex:0 0 auto;min-width:190px;padding:30px 24px;border-radius:6px;background:linear-gradient(135deg,#1c1c1e,#3a0b0f);border:1px solid rgba(255,255,255,.08);font:600 26px/1 var(--display);text-transform:uppercase;transition:border-color .3s}
 .nf-cat:hover{border-color:var(--accent)}
 .nf-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:15px}
-.nf-stats b{font:800 28px/1 var(--display);color:#fff;margin-right:6px}
+.nf-stats b{font:600 28px/1 var(--display);color:#fff;margin-right:6px}
 @media(max-width:1000px){.hc-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.nf-card{flex-basis:calc((100% - 20px)/3)}}
 @media(max-width:700px){
   .hc-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.hc-strip figcaption{font-size:14px}
