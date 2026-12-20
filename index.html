@@ -134,8 +134,8 @@ section{padding:clamp(88px,11vw,150px) 0}
 .people{background:var(--black)}
 .people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .person{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--card);aspect-ratio:3/4.2}
-.person img{width:100%;height:100%;object-fit:cover;object-position:30% 30%;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
-.person:hover img{filter:none;transform:scale(1.03)}
+.person .ph{width:100%;height:100%;background:var(--card) no-repeat;filter:grayscale(1) contrast(1.05);transition:filter .5s,transform .8s}
+.person:hover .ph{filter:none;transform:scale(1.03)}
 .person::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,9,11,.95) 5%,rgba(8,9,11,0) 50%)}
 .person .in{position:absolute;inset:auto 0 0;padding:24px;z-index:1}
 .person .role{font:700 12px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
@@ -284,7 +284,7 @@ body.lock .mbar{display:none!important}
   .people-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;scrollbar-width:none}
   .people-grid::-webkit-scrollbar{display:none}
   .person{flex:0 0 80%;scroll-snap-align:start;aspect-ratio:3/4}
-  .person img{filter:none}
+  .person .ph{filter:none}
   .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team{padding:22px 18px;min-height:0}.team h3{font-size:30px}.team .hl{font-size:13px;margin-top:16px}
   .pillar{padding:24px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
@@ -307,8 +307,8 @@ body.lock .mbar{display:none!important}
 .hc-head p{color:var(--muted-d);max-width:420px}
 .hc-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 16px}
 .hc-strip figure{margin:0;text-align:center}
-.hc-strip img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid rgba(255,255,255,.12);background:var(--card);transition:border-color .3s,transform .3s}
-.hc-strip figure:hover img{border-color:var(--accent);transform:translateY(-4px)}
+.hc-strip .ph{width:100%;aspect-ratio:1;background:var(--card) no-repeat;border-radius:50%;border:2px solid rgba(255,255,255,.12);transition:border-color .3s,transform .3s}
+.hc-strip figure:hover .ph{border-color:var(--accent);transform:translateY(-4px)}
 .hc-strip figcaption{font:600 17px/1.15 var(--display);text-transform:uppercase;margin-top:12px}
 .team .co{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:10px}
 .team:hover .co{color:var(--muted-d)}
@@ -516,10 +516,10 @@ body.lock .mbar{display:none!important}
       <p>Jogadores de alto nível que dividem a mesa, o estudo e a gestão do time.</p>
     </div>
     <div class="people-grid">
-      <article class="person rv"><img src="assets/coaches/395.jpg" alt="Kelvin Kerber" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Kelvin<br>Kerber</h3><p>Campeão do 250K Super High Roller do BSOP Millions 2026.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/396.jpg" alt="Pedro Padilha" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Pedro<br>Padilha</h3><p>Vice no WCOOP #73-H e presença constante nas grandes séries online.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/392.jpg" alt="Fabiano Kovalski" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano<br>Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/3616.jpg" alt="Felipe Boianovsky" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe<br>Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
+      <article class="person rv"><div class="ph" data-p="Kelvin Kerber" data-z="1.15" data-b=".5,.3" role="img" aria-label="Kelvin Kerber"></div><div class="in"><div class="role">Sócio · Head coach</div><h3>Kelvin<br>Kerber</h3><p>Campeão do 250K Super High Roller do BSOP Millions 2026.</p></div></article>
+      <article class="person rv"><div class="ph" data-p="Pedro Padilha" data-z="1.15" data-b=".5,.3" role="img" aria-label="Pedro Padilha"></div><div class="in"><div class="role">Sócio · Head coach</div><h3>Pedro<br>Padilha</h3><p>Vice no WCOOP #73-H e presença constante nas grandes séries online.</p></div></article>
+      <article class="person rv"><div class="ph" data-p="Fabiano Kovalski" data-z="1.15" data-b=".5,.3" role="img" aria-label="Fabiano Kovalski"></div><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano<br>Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
+      <article class="person rv"><div class="ph" data-p="Felipe Boianovsky" data-z="1.15" data-b=".5,.3" role="img" aria-label="Felipe Boianovsky"></div><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe<br>Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
     </div>
     <div class="hc">
       <div class="hc-head"><h3>12 head coaches</h3><p>Campeões do BSOP, WSOP, WCOOP e de uma lista colossal de torneios.</p></div>
@@ -731,11 +731,8 @@ body.lock .mbar{display:none!important}
     ["tech","Tecnologia e segurança","Time de TI dedicado a proteger contas, dispositivos e o ambiente de jogo."]
   ];
 
-  const hcs = [
-    ["Kelvin Kerber","coaches/395.jpg"],["Pedro Padilha","coaches/396.jpg"],["Fabiano Kovalski","coaches/392.jpg"],["Felipe Boianovsky","coaches/3616.jpg"],
-    ["Gabriel Tavares","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_6a4b681bfe4d42f6befacb57e410df5e_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Guilherme Carmo","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_610793d66cf64d87ad52dc11cd12179c_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Lucas Rocha","https://samba.poker/wp-content/uploads/elementor/thumbs/ART_8559-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"],["Peter Patrício","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_a60adf0dce2c443aa23df6fde1493bfdf003-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"],
-    ["Rafael Eltz","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_99420fe8286f4e6b81e92444ee8f766e_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Daniel Camel","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_b8a44e85f0d34ee5ba66254dca8bcf5c_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Helio Neves","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_1838ae4e92cf4d35a986c1f2572ccda9_mv2-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.png"],["Allan Sheik","https://samba.poker/wp-content/uploads/elementor/thumbs/37e2e5_0e312b8c81fe4855bdf3e0e193a5cd83f003-qcmdju7obv7zzjiv2qx49uid8qg9vmjm83wmhxym74.jpg"]
-  ];
+  const PH = {"Kelvin Kerber": ["https://superpoker.com.br/wp-content/uploads/2026/09/kelvin-kerber-13.webp", 0.54, 0.22, 1.905], "Pedro Padilha": ["https://superpoker.com.br/wp-content/uploads/2026/11/Pedro-Padilha.webp", 0.45, 0.2, 1.905], "Fabiano Kovalski": ["https://superpoker.com.br/wp-content/uploads/2026/10/fabiano-kovalski-10.webp", 0.49, 0.18, 1.905], "Felipe Boianovsky": ["https://superpoker.com.br/wp-content/uploads/2026/11/felipe-boianovsky-apt.webp", 0.39, 0.25, 1.905], "Gabriel Tavares": ["https://superpoker.com.br/wp-content/uploads/2026/11/gabriel-tavares-6.webp", 0.48, 0.32, 1.905], "Guilherme Carmo": ["https://superpoker.com.br/wp-content/uploads/2026/11/guilherme-carmo-4.webp", 0.49, 0.34, 1.905], "Lucas Rocha": ["https://superpoker.com.br/wp-content/uploads/2026/10/lucas-rocha-4.webp", 0.44, 0.24, 1.905], "Peter Patrício": ["https://media.superpoker.com.br/wp-content/uploads/2025/09/Peter-Patricio-BSOP.webp", 0.49, 0.24, 1.905], "Rafael Eltz": ["https://media.superpoker.com.br/wp-content/uploads/2026/08/rafael-eltz.webp", 0.49, 0.2, 1.905], "Daniel Camel": ["https://media.superpoker.com.br/wp-content/uploads/2025/10/Daniel-Camel-bsop.webp", 0.48, 0.23, 1.905], "Helio Neves": ["https://media.superpoker.com.br/wp-content/uploads/2025/10/Helio-Neves-BSOP.webp", 0.51, 0.23, 1.905], "Allan Sheik": ["https://mundopoker.com.br/wp-content/uploads/2024/02/53537044178_1e3d7097d4_o.jpg", 0.57, 0.22, 1.5]};
+  const hcs = ["Kelvin Kerber", "Pedro Padilha", "Fabiano Kovalski", "Felipe Boianovsky", "Gabriel Tavares", "Guilherme Carmo", "Lucas Rocha", "Peter Patrício", "Rafael Eltz", "Daniel Camel", "Helio Neves", "Allan Sheik"];
   const steps = [
     ["Inscrição",["Desbloqueie seu Sharkscope","Preencha o formulário","Entrevista"]],
     ["Introdução",["Apresentação ao time","Definição da grade de torneios","Metas","Gestão de bankroll"]],
@@ -759,7 +756,18 @@ body.lock .mbar{display:none!important}
   const cats = ["Pré-flop","Pós-flop","ICM","Mesas finais","Reviews de torneios","Mindset"];
 
   const $ = s => document.querySelector(s);
-  $("#hcStrip").innerHTML = hcs.map(([n,f]) => `<figure class="rv"><img src="${f.startsWith("http")?f:"assets/"+f}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
+  $("#hcStrip").innerHTML = hcs.map(n => `<figure class="rv"><div class="ph" data-p="${n}" data-z="1.9" data-b=".5,.44" role="img" aria-label="${n}"></div><figcaption>${n}</figcaption></figure>`).join("");
+  // Fotos provisórias (SuperPoker/MundoPoker): enquadra o rosto em qualquer formato de caixa
+  const frame = () => document.querySelectorAll(".ph[data-p]").forEach(el => {
+    const [u,fx,fy,ai] = PH[el.dataset.p]; const w = el.clientWidth, h = el.clientHeight; if(!w||!h) return;
+    const ab = w/h, [bx,by] = el.dataset.b.split(",").map(Number);
+    const Z = Math.max(+el.dataset.z, ab/ai*1.02), Wi = Z*ai;
+    const cl = v => Math.min(1,Math.max(0,v));
+    const px = cl((bx*ab - fx*Wi)/(ab - Wi)), py = cl((by - fy*Z)/(1 - Z));
+    el.style.backgroundImage = `url("${u}")`; el.style.backgroundSize = `auto ${Z*100}%`;
+    el.style.backgroundPosition = `${(px*100).toFixed(1)}% ${(py*100).toFixed(1)}%`;
+  });
+  frame(); addEventListener("resize", frame); addEventListener("load", frame);
   $("#steps").innerHTML = steps.map(([h,li],i) => `<div class="step rv"><div class="sn">${i+1}</div><h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
   $("#faq").innerHTML = `<h4>Perguntas sobre a seleção</h4>` + faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
   $("#nfTrack").innerHTML = vids.map(([id,k,tt,who,du]) => `<a class="nf-card" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${tt}" loading="lazy"><span class="du">${du}</span></div><div class="bd"><div class="k">${k}</div><div class="tt">${tt}</div><div class="who">${who}</div></div></a>`).join("");
