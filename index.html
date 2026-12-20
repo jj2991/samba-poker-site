@@ -300,6 +300,91 @@ body.lock .mbar{display:none!important}
 }
 @media(max-width:380px){.team-grid{grid-template-columns:1fr}}
 
+/* ===== v3: head coaches, carreira, SambaFlix estilo streaming ===== */
+.hc{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1)}
+.hc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.hc-head h3{font-size:clamp(32px,3.4vw,48px)}
+.hc-head p{color:var(--muted-d);max-width:420px}
+.hc-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 16px}
+.hc-strip figure{margin:0;text-align:center}
+.hc-strip img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 25%;border-radius:50%;border:2px solid rgba(255,255,255,.12);background:var(--card);transition:border-color .3s,transform .3s}
+.hc-strip figure:hover img{border-color:var(--accent);transform:translateY(-4px)}
+.hc-strip figcaption{font:700 17px/1.15 var(--display);text-transform:uppercase;margin-top:12px}
+.team .co{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:10px}
+.team:hover .co{color:var(--muted-d)}
+.career{background:var(--dark)}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;height:340px;margin-bottom:24px}
+.lvl{height:var(--h);border-radius:var(--radius) var(--radius) 0 0;background:linear-gradient(180deg,var(--card-2),var(--card));border:1px solid rgba(255,255,255,.08);border-bottom:0;padding:28px;display:flex;flex-direction:column;justify-content:flex-start}
+.lvl.top{background:linear-gradient(180deg,var(--accent),#7d1318);border-color:transparent}
+.lv-k{font:700 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lvl.top .lv-k{color:#fff;opacity:.85}
+.lvl h3{font-size:clamp(34px,3.6vw,52px);margin:10px 0 10px}
+.lvl p{font-size:15px;color:rgba(255,255,255,.75);max-width:30ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:56px}
+.step{border-top:2px solid var(--accent);padding-top:22px}
+.sn{font:800 56px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.step h3{font-size:28px;margin:10px 0 12px}
+.step ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.step li{color:var(--muted-d);font-size:15px;padding-left:16px;position:relative}
+.step li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;background:var(--accent);border-radius:50%}
+.faq{margin-top:32px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+.faq h4{font:700 13px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-d);margin:0 0 8px}
+.faq details{border-bottom:1px solid rgba(255,255,255,.1)}
+.faq summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:22px;color:var(--accent)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{color:var(--muted-d);font-size:15px;padding:0 0 16px}
+.nf{background:#000;padding:0 0 96px;overflow:hidden}
+.nf-bill{position:relative;min-height:min(78vh,720px);display:flex;align-items:flex-end;isolation:isolate}
+.nf-bill>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.nf-bill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.78) 38%,rgba(0,0,0,.1) 75%),linear-gradient(0deg,#000 0%,rgba(0,0,0,0) 45%)}
+.nf-bill .wrap{padding:120px 0 56px}
+.nf-logo{font:900 clamp(44px,5vw,68px)/1 var(--display);color:var(--accent);text-transform:uppercase;letter-spacing:.01em}
+.nf-tag{display:flex;align-items:center;gap:10px;font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:24px 0 12px}
+.nf-tag b{background:var(--accent);color:#fff;padding:4px 7px;border-radius:3px;font-size:11px}
+.nf-bill h2{font-size:clamp(40px,5.4vw,80px);max-width:15ch}
+.nf-meta{display:flex;gap:14px;flex-wrap:wrap;color:rgba(255,255,255,.75);font-size:15px;margin:16px 0 10px}
+.nf-meta .m{color:#46d369;font-weight:700}
+.nf-bill p{max-width:520px;color:rgba(255,255,255,.85);font-size:18px}
+.nf-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn-play{background:#fff;color:#000}.btn-play:hover{background:rgba(255,255,255,.8)}
+.btn-more{background:rgba(109,109,110,.7);color:#fff}.btn-more:hover{background:rgba(109,109,110,.5)}
+.nf-row{margin-top:36px}
+.nf-row>h3{font:700 22px/1.2 var(--text);text-transform:none;letter-spacing:0;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nf-arrows{display:flex;gap:8px}
+.nf-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;font-size:22px;line-height:1}
+.nf-arrows button:hover{border-color:#fff}
+.nf-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:16px 0 24px}
+.nf-track::-webkit-scrollbar{display:none}
+.nf-card{flex:0 0 calc((100% - 30px)/4);scroll-snap-align:start;border-radius:6px;overflow:hidden;background:#141414;position:relative;transition:transform .3s,box-shadow .3s}
+.nf-card:hover{transform:scale(1.05);z-index:2;box-shadow:0 14px 40px rgba(0,0,0,.8)}
+.nf-card .th{position:relative;aspect-ratio:16/9;background:#1a1a1a}
+.nf-card img{width:100%;height:100%;object-fit:cover}
+.nf-card .du{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.85);font:600 12px var(--text);padding:3px 6px;border-radius:3px}
+.nf-card .bd{padding:12px 14px 16px}
+.nf-card .k{font:700 11px var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.nf-card .tt{font:600 15px/1.3 var(--text);margin-top:6px}
+.nf-card .who{font-size:13px;color:rgba(255,255,255,.6);margin-top:4px}
+.nf-cats{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:12px 0 4px}
+.nf-cats::-webkit-scrollbar{display:none}
+.nf-cat{flex:0 0 auto;min-width:190px;padding:30px 24px;border-radius:6px;background:linear-gradient(135deg,#1c1c1e,#3a0b0f);border:1px solid rgba(255,255,255,.08);font:800 26px/1 var(--display);text-transform:uppercase;transition:border-color .3s}
+.nf-cat:hover{border-color:var(--accent)}
+.nf-stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:15px}
+.nf-stats b{font:800 28px/1 var(--display);color:#fff;margin-right:6px}
+@media(max-width:1000px){.hc-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}.nf-card{flex-basis:calc((100% - 20px)/3)}}
+@media(max-width:700px){
+  .hc-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px}.hc-strip figcaption{font-size:14px}
+  .ladder{height:auto;grid-template-columns:1fr;gap:10px}.lvl{height:auto;border-radius:var(--radius);border-bottom:1px solid rgba(255,255,255,.08);padding:22px}
+  .lvl:nth-child(1){order:3}.lvl:nth-child(2){order:2}.lvl.top{order:1}
+  .lvl h3{font-size:34px}
+  .steps{grid-template-columns:1fr;gap:28px;margin-top:40px}
+  .nf{padding-bottom:64px}.nf-bill{min-height:560px}.nf-bill .wrap{padding:96px 0 32px}
+  .nf-bill p{font-size:16px}.nf-arrows{display:none}.nf-ctas .btn{flex:1 1 auto}
+  .nf-card{flex-basis:74%}.nf-cat{min-width:150px;padding:22px 18px;font-size:21px}
+  .nf-stats{gap:14px 22px}.nf-stats b{font-size:24px}
+}
+
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -313,6 +398,7 @@ body.lock .mbar{display:none!important}
       <a href="#conquistas">Conquistas</a>
       <a href="#pessoas">Pessoas</a>
       <a href="#times">Times</a>
+      <a href="#carreira">Carreira</a>
       <a href="#sambaflix">SambaFlix</a>
       <div class="m-cta">
         <a class="btn btn-red" href="#portas" data-door="jogar">Jogue no Samba</a>
@@ -338,7 +424,7 @@ body.lock .mbar{display:none!important}
   <div class="wrap">
     <div class="kicker">Samba Poker Team · desde 2013</div>
     <h1>O maior time de poker do <em>Brasil</em></h1>
-    <p class="lead">Formamos e reunimos os jogadores que vencem os maiores torneios do mundo. Oito times, coaches de elite e uma estrutura feita para quem joga para ganhar.</p>
+    <p class="lead">Mais de 400 atletas vivendo exclusivamente de poker. Oito times, coaches campeões dos maiores torneios do mundo e uma estrutura feita para quem joga para ganhar.</p>
     <div class="ctas">
       <a class="btn btn-red" href="#portas" data-door="jogar">Quero jogar no Samba</a>
       <a class="btn btn-ghost" href="#portas" data-door="investir">Quero investir</a>
@@ -354,7 +440,7 @@ body.lock .mbar{display:none!important}
     <div class="stat rv"><div class="n"><span data-count="8">8</span></div><div class="l">times em um só ecossistema</div></div>
     <div class="stat rv"><div class="n" data-count="12">12</div><div class="l">head coaches no time principal</div></div>
     <div class="stat rv"><div class="n"><span data-count="3000" data-sep>3.000</span>+</div><div class="l">aulas em vídeo no SambaFlix</div></div>
-    <div class="stat rv tbd"><div class="n">000<span>+</span></div><div class="l">jogadores no time</div><div class="tbd-note">Número oficial a confirmar</div></div>
+    <div class="stat rv"><div class="n"><span data-count="400">400</span>+</div><div class="l">atletas vivendo só de poker</div></div>
     <div class="stat rv tbd"><div class="n">US$ 00<span>M</span></div><div class="l">em prêmios conquistados</div><div class="tbd-note">Número oficial a confirmar</div></div>
   </div>
 </div>
@@ -435,7 +521,11 @@ body.lock .mbar{display:none!important}
       <article class="person rv"><img src="assets/coaches/392.jpg" alt="Fabiano Kovalski" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
       <article class="person rv"><img src="assets/coaches/3616.jpg" alt="Felipe Boianovsky" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
     </div>
-    <div class="more"><span>Mais 8 head coaches no time principal e coaches dedicados em cada time.</span><a class="btn btn-ghost" href="#times">Conhecer os times</a></div>
+    <div class="hc">
+      <div class="hc-head"><h3>12 head coaches</h3><p>Campeões do BSOP, WSOP, WCOOP e de uma lista colossal de torneios.</p></div>
+      <div class="hc-strip" id="hcStrip"></div>
+    </div>
+    <div class="more"><span>Além deles, cada time tem seus próprios coaches.</span><a class="btn btn-ghost" href="#times">Conhecer os times</a></div>
   </div>
 </section>
 
@@ -461,23 +551,48 @@ body.lock .mbar{display:none!important}
   </div>
 </section>
 
-<!-- SAMBAFLIX -->
-<section class="flix" id="sambaflix">
+<!-- CARREIRA -->
+<section class="career" id="carreira">
   <div class="wrap">
-    <div>
-      <div class="kicker">SambaFlix</div>
-      <h2>A maior biblioteca de poker do time</h2>
-      <p>Anos de aulas, reviews e mesas finais comentadas pelos coaches do Samba. Comece grátis com uma seleção de vídeos abertos.</p>
-      <div class="ctas">
-        <a class="btn btn-white" href="https://sambaflix.com/inscricao" target="_blank" rel="noopener">Criar conta grátis</a>
-        <a class="btn btn-ghost" href="https://sambaflix.com" target="_blank" rel="noopener">Entrar no SambaFlix</a>
+    <div class="sec-head">
+      <div><div class="kicker">Plano de carreira</div><h2>Do primeiro grind ao time principal</h2></div>
+      <p>Você entra no nível certo para o seu jogo e sobe a cada novo patamar: buy-ins, stakes e volume de torneios.</p>
+    </div>
+    <div class="ladder">
+      <div class="lvl rv" style="--h:58%"><span class="lv-k">Base</span><h3>Pagodinho</h3><p>Onde a carreira começa, com bankroll e grade definidos pelo time.</p></div>
+      <div class="lvl rv" style="--h:78%"><span class="lv-k">Formação</span><h3>Sambinha</h3><p>Evolução técnica com acompanhamento próximo dos instrutores.</p></div>
+      <div class="lvl top rv" style="--h:100%"><span class="lv-k">Time principal</span><h3>Samba</h3><p>Os maiores torneios do mundo, lado a lado com os head coaches.</p></div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- SAMBAFLIX -->
+<section class="nf" id="sambaflix">
+  <div class="nf-bill">
+    <img src="assets/youtube/youtube-UgncaKtbye8.jpg" alt="Review de mesa final com Kelvin Kerber e Pedro Padilha" loading="lazy">
+    <div class="wrap">
+      <div class="nf-logo">SambaFlix</div>
+      <div class="nf-tag"><b>Aula</b>Em destaque no SambaFlix</div>
+      <h2>Review de mesa final com Kelvin e Padilha</h2>
+      <div class="nf-meta"><span class="m">Novo</span><span>Aula de poker</span><span>1h30</span><span>PT</span></div>
+      <p>Mais de 3.000 vídeos com os coaches do Samba: aulas, reviews, liveplays e mesas finais comentadas. Comece grátis.</p>
+      <div class="nf-ctas">
+        <a class="btn btn-play" href="https://www.youtube.com/watch?v=UgncaKtbye8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8V4z"/></svg>Assistir</a>
+        <a class="btn btn-more" href="https://sambaflix.com/inscricao" target="_blank" rel="noopener">Criar conta grátis</a>
       </div>
     </div>
-    <div class="figs">
-      <div class="fig rv"><b>3.000+</b><span>vídeos no acervo</span></div>
-      <div class="fig rv"><b>Free</b><span>seleção aberta a todos</span></div>
-      <div class="fig rv"><b>3</b><span>idiomas: PT, EN, ES</span></div>
+  </div>
+  <div class="wrap">
+    <div class="nf-row">
+      <h3>Em alta no SambaFlix<span class="nf-arrows"><button type="button" data-dir="-1" aria-label="Anterior">&#8249;</button><button type="button" data-dir="1" aria-label="Próximo">&#8250;</button></span></h3>
+      <div class="nf-track" id="nfTrack"></div>
     </div>
+    <div class="nf-row">
+      <h3>Explore por tema</h3>
+      <div class="nf-cats" id="nfCats"></div>
+    </div>
+    <div class="nf-stats"><span><b>3.000+</b>vídeos no acervo</span><span><b>6+</b>aulas novas por semana</span><span><b>3</b>idiomas: PT, EN, ES</span><span><b>Free</b>seleção aberta a todos</span></div>
   </div>
 </section>
 
@@ -508,20 +623,22 @@ body.lock .mbar{display:none!important}
       <div>
         <h3>O que você recebe</h3>
         <ul class="ck">
-          <li>Coaching e acompanhamento com head coaches</li>
-          <li>Acesso ao acervo completo do SambaFlix</li>
-          <li>Gestão de bankroll e grade de torneios</li>
-          <li>Rotina, metas e apoio psicológico</li>
-          <li>Suporte de tecnologia e segurança digital</li>
+          <li>Bankroll fornecido pelo time e reload rápido</li>
+          <li>Aulas com coaches campeões e mentoria diária em discussão de mãos</li>
+          <li>Acervo completo do SambaFlix, com 6+ aulas novas por semana</li>
+          <li>Grade de torneios personalizada</li>
+          <li>Psicólogos e profissionais de TI à disposição</li>
+          <li>Visibilidade e exposição na mídia</li>
           <li>Um time inteiro jogando a seu lado</li>
         </ul>
         <p class="fine">Analisamos cada candidatura e entramos em contato com quem tiver o perfil dos nossos times.</p>
+        <div class="faq" id="faq"></div>
       </div>
       <form id="f-jogar" novalidate>
         <label>Nome<input id="j-nome" name="nome" autocomplete="name" required></label>
         <label>WhatsApp<input id="j-wpp" name="whatsapp" type="tel" autocomplete="tel" required></label>
         <label class="full">E-mail<input id="j-email" name="email" type="email" autocomplete="email" required></label>
-        <label>Nick principal<input id="j-nick" name="nick"></label>
+        <label>Nick no Sharkscope<input id="j-nick" name="nick"></label>
         <label>Modalidade<select id="j-mod" name="modalidade"><option>MTT online</option><option>MTT live</option><option>Cash game</option><option>Online e live</option></select></label>
         <label class="full">Conte sobre seu jogo<textarea id="j-msg" name="mensagem" placeholder="Salas, ABI médio, resultados e o que você busca no Samba"></textarea></label>
         <button class="btn btn-red" type="submit">Enviar candidatura</button>
@@ -557,9 +674,9 @@ body.lock .mbar{display:none!important}
   <div class="wrap">
     <div class="ft">
       <div><img src="assets/samba-logo.png" alt="Samba Poker Team"><p>O maior time de poker do Brasil. Desde 2013 formando os jogadores que vencem os maiores torneios do mundo.</p></div>
-      <div><h4>Samba</h4><ul><li><a href="#samba">O Samba</a></li><li><a href="#conquistas">Conquistas</a></li><li><a href="#pessoas">Pessoas</a></li><li><a href="#estrutura">Estrutura</a></li><li><a href="#sambaflix">SambaFlix</a></li></ul></div>
+      <div><h4>Samba</h4><ul><li><a href="#samba">O Samba</a></li><li><a href="#conquistas">Conquistas</a></li><li><a href="#pessoas">Pessoas</a></li><li><a href="#estrutura">Estrutura</a></li><li><a href="#carreira">Carreira</a></li><li><a href="#sambaflix">SambaFlix</a></li></ul></div>
       <div><h4>Times</h4><ul id="ftTeams"></ul></div>
-      <div><h4>Acompanhe</h4><ul><li><a href="https://instagram.com/sambapoker" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@sambapoker" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.twitch.tv/sambapoker" target="_blank" rel="noopener">Twitch</a></li><li><a href="https://sambaflix.com" target="_blank" rel="noopener">SambaFlix</a></li></ul></div>
+      <div><h4>Acompanhe</h4><ul><li><a href="https://www.instagram.com/sambapoker/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@SambaTeam" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.twitch.tv/sambapokerteam" target="_blank" rel="noopener">Twitch</a></li><li><a href="https://www.facebook.com/sambapoker" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://sambaflix.com" target="_blank" rel="noopener">SambaFlix</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 Samba Poker Team</span><span>Jogue com responsabilidade. Proibido para menores de 18 anos.</span></div>
   </div>
@@ -571,16 +688,23 @@ body.lock .mbar{display:none!important}
 {
   // ===== Dados (vindos do site atual) =====
   const teams = [
-    {n:"Samba", c:"var(--samba)", ig:"@sambapoker", hl:"Kelvin Kerber, campeão do 250K do BSOP Millions"},
-    {n:"Hop", c:"var(--hop)", ig:"@sambahop", hl:"Felipe Salgado, campeão do Bounty Hunters Main Event: US$ 40 mil"},
+    {n:"Samba", c:"var(--samba)", ig:"@sambapoker", hl:"Kelvin Kerber, campeão do 250K do BSOP Millions", co:"12 head coaches"},
+    {n:"Hop", c:"var(--hop)", ig:"@sambahop", hl:"Felipe Salgado, campeão do Bounty Hunters Main Event: US$ 40 mil", co:"Carlos Galvão, Flávio Nakatani, Felipe Salgado, Pedro Paulo"},
     {n:"Inside", c:"var(--inside)", ig:"@insidesamba", hl:"Daniel Camacho, campeão do CoinMillion: US$ 119,5 mil"},
-    {n:"Latam", c:"var(--latam)", ig:"@sambapokerlatam", hl:"Luís Dono, 4º no GGMillion$ High Roller: CA$ 140 mil"},
-    {n:"Pagodinho", c:"var(--pagodinho)", ig:"@sambapoker", hl:"Jessi Galvane, vice da Final Milionária: US$ 182 mil"},
-    {n:"Resenha", c:"var(--resenha)", ig:"@sambaresenhateam", hl:"Bernardo Soares, campeão do LAPT Grand Final: R$ 673 mil"},
-    {n:"Rock", c:"var(--rock)", ig:"@sambarockteam", hl:"Simone Alves, anel da WSOP Circuit: US$ 148 mil"},
+    {n:"Latam", c:"var(--latam)", ig:"@sambapokerlatam", hl:"Luís Dono, 4º no GGMillion$ High Roller: CA$ 140 mil", co:"Abel Irepan, Gustavo Navarro, Luis Gustavo"},
+    {n:"Pagodinho", c:"var(--pagodinho)", ig:"@sambapoker", hl:"Jessi Galvane, vice da Final Milionária: US$ 182 mil", co:"Time de base do Samba"},
+    {n:"Resenha", c:"var(--resenha)", ig:"@sambaresenhateam", hl:"Bernardo Soares, campeão do LAPT Grand Final: R$ 673 mil", co:"Bernardo Soares, Ciro Gomes, João Sydens, Osmar Jr., Saymon Dias, Vinicius Perri"},
+    {n:"Rock", c:"var(--rock)", ig:"@sambarockteam", hl:"Simone Alves, anel da WSOP Circuit: US$ 148 mil", co:"Diego Menescal, Gustavo Pinto, Jessé Cesar, Simone Alves, Thom Goldfinger"},
     {n:"Dono", c:"var(--dono)", ig:"@sambapoker", hl:"Luís Dono, campeão do SCOOP 102-H: US$ 88,8 mil"}
   ];
   const wins = [
+    {p:"Bracelete", e:"Campeões do Tag Team da WSOP", w:"Kelvin Kerber e Peter Patrício", t:"Samba", c:"var(--samba)"},
+    {p:"Bracelete", e:"Campeão do Evento 4 da WSOP Paradise", w:"Matheus Machado", t:"Samba", c:"var(--samba)"},
+    {p:"Vice", e:"Main Event do EPT Barcelona, prêmio milionário", w:"João Sydens · 2023", t:"Resenha", c:"var(--resenha)"},
+    {p:"Campeão", e:"Evento 51 do EPT Barcelona", w:"Saymon Dias · 2023", t:"Resenha", c:"var(--resenha)"},
+    {p:"US$ 250 mil", e:"Pódio no Super High Roller do WCOOP", w:"Pedro Padilha", t:"Samba", c:"var(--samba)"},
+    {p:"US$ 185 mil+", e:"Campeão de torneio na ACR", w:"Pedro Padilha", t:"Samba", c:"var(--samba)"},
+    {p:"US$ 150 mil", e:"Top bounty na GGPoker", w:"Kelvin Kerber", t:"Samba", c:"var(--samba)"},
     {p:"R$ 232 mil", e:"Campeão do NLH 6-Handed, BSOP Millions", w:"Diego Menescal · 2021", t:"Rock", c:"var(--rock)"},
     {p:"US$ 119,5 mil", e:"Campeão do CoinMillion", w:"Daniel Camacho · 2026", t:"Inside", c:"var(--inside)"},
     {p:"US$ 88,8 mil", e:"Campeão do SCOOP 102-H", w:"Luís Dono · 2022", t:"Dono", c:"var(--dono)"},
@@ -599,16 +723,49 @@ body.lock .mbar{display:none!important}
     tech:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/>'
   };
   const pillars = [
-    ["coach","Coaching de elite","Discussão de mãos, reviews e acompanhamento próximo com os head coaches do time."],
-    ["play","Conteúdo sem fim","Mais de 3.000 aulas no SambaFlix, do pré-flop às decisões de mesa final."],
-    ["bank","Bankroll e grade","Gestão de bankroll e grade de torneios planejadas para cada jogador."],
-    ["goal","Rotina e metas","Objetivos claros e acompanhamento constante da evolução."],
-    ["mind","Apoio psicológico","Atenção à mente e aos desafios da rotina de alto rendimento."],
+    ["coach","Coaches campeões","Aulas com campeões dos maiores torneios do mundo e mentoria diária em discussão de mãos."],
+    ["play","Conteúdo sem fim","Pelo menos 6 aulas novas por semana e um acervo com milhares de vídeos, reviews e mindset."],
+    ["bank","Bankroll do time","Bankroll fornecido pelo time e reload rápido para você jogar sem travas."],
+    ["goal","Grade personalizada","Grade de torneios e metas definidas para o seu perfil e o seu momento."],
+    ["mind","Psicólogos","Equipe de psicólogos dedicada aos desafios da rotina de alto rendimento."],
     ["tech","Tecnologia e segurança","Time de TI dedicado a proteger contas, dispositivos e o ambiente de jogo."]
   ];
 
+  const hcs = [
+    ["Kelvin Kerber","coaches/395.jpg"],["Pedro Padilha","coaches/396.jpg"],["Fabiano Kovalski","coaches/392.jpg"],["Felipe Boianovsky","coaches/3616.jpg"],
+    ["Gabriel Tavares","hc/gabriel-tavares.png"],["Guilherme Carmo","hc/guilherme-carmo.png"],["Lucas Rocha","hc/lucas-rocha.jpg"],["Peter Patrício","hc/peter-patricio.jpg"],
+    ["Rafael Eltz","hc/rafael-eltz.png"],["Daniel Camel","hc/daniel-camel.png"],["Helio Neves","hc/helio-neves.png"],["Allan Sheik","hc/allan-sheik.jpg"]
+  ];
+  const steps = [
+    ["Inscrição",["Desbloqueie seu Sharkscope","Preencha o formulário","Entrevista"]],
+    ["Introdução",["Apresentação ao time","Definição da grade de torneios","Metas","Gestão de bankroll"]],
+    ["Aplicação",["Aulas ao vivo","Volume de jogos","Reviews de torneios","Comunicação diária com o time e os instrutores"]],
+    ["Desenvolvimento",["Evolução de stakes","Transição para o Samba","Profissionalização"]]
+  ];
+  const faq = [
+    ["Qual precisa ser meu lucro para entrar?","Ser lucrativo ajuda, mas não é obrigatório. Avaliamos o conjunto: técnica, tempo disponível, volume de jogos e os limites que você joga hoje."],
+    ["Quantas horas por dia preciso me dedicar?","O Samba é dedicação integral. Como base, esperamos no mínimo 8 horas por dia, ajustadas a cada perfil."],
+    ["Como aumento minhas chances?","Seja sincero em todas as respostas e mostre o que o poker significa para você. Somos loucos por poker e por vencer."],
+    ["Como funciona o plano de carreira?","Começamos respeitando seu bankroll inicial. A cada novo patamar, você sobe em buy-ins, stakes e volume, sempre com acompanhamento."]
+  ];
+  const vids = [
+    ["UgncaKtbye8","Aula de poker","Review de mesa final com Kelvin e Padilha","Kelvin Kerber · Pedro Padilha","1:30:07"],
+    ["xlP-4KPrxCc","Liveplay","Liveplay com Lucas Rocha","Lucas Rocha","5:16:03"],
+    ["UdTgyFem2p8","Mesa final","Kovalski na mesa final do The Venom","Fabiano Kovalski","9:39"],
+    ["1_d_vZMxYm0","Melhores momentos","Lucas Rocha campeão do WCOOP","Lucas Rocha","5:07"],
+    ["oX_iHSxYAbc","Melhores momentos","Kelvin Kerber vice no WCOOP #77-M","Kelvin Kerber","4:26"],
+    ["Ocq352eW51I","Melhores momentos","Pedro Padilha vice no WCOOP #73-H","Pedro Padilha","3:13"]
+  ];
+  const cats = ["Pré-flop","Pós-flop","ICM","Mesas finais","Reviews de torneios","Mindset"];
+
   const $ = s => document.querySelector(s);
-  $("#teamGrid").innerHTML = teams.map(t => `<a class="team rv" href="#times" style="--c:${t.c}"><div class="pre">Samba</div><h3>${t.n}</h3><p class="hl">${t.hl}</p><div class="ig">${t.ig}</div></a>`).join("");
+  $("#hcStrip").innerHTML = hcs.map(([n,f]) => `<figure class="rv"><img src="assets/${f}" alt="${n}" loading="lazy"><figcaption>${n}</figcaption></figure>`).join("");
+  $("#steps").innerHTML = steps.map(([h,li],i) => `<div class="step rv"><div class="sn">${i+1}</div><h3>${h}</h3><ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+  $("#faq").innerHTML = `<h4>Perguntas sobre a seleção</h4>` + faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  $("#nfTrack").innerHTML = vids.map(([id,k,tt,who,du]) => `<a class="nf-card" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="th"><img src="assets/youtube/youtube-${id}.jpg" alt="${tt}" loading="lazy"><span class="du">${du}</span></div><div class="bd"><div class="k">${k}</div><div class="tt">${tt}</div><div class="who">${who}</div></div></a>`).join("");
+  $("#nfCats").innerHTML = cats.map(c => `<a class="nf-cat" href="https://sambaflix.com" target="_blank" rel="noopener">${c}</a>`).join("");
+  document.querySelectorAll(".nf-arrows button").forEach(b => b.addEventListener("click", () => { const tr = $("#nfTrack"); tr.scrollBy({left: tr.clientWidth * .8 * +b.dataset.dir, behavior:"smooth"}); }));
+  $("#teamGrid").innerHTML = teams.map(t => `<a class="team rv" href="#times" style="--c:${t.c}"><div class="pre">Samba</div><h3>${t.n}</h3><p class="hl">${t.hl}</p>${t.co?`<p class="co">${t.co}</p>`:""}<div class="ig">${t.ig}</div></a>`).join("");
   $("#ftTeams").innerHTML = teams.slice(1).map(t => `<li><a href="#times">Samba ${t.n}</a></li>`).join("");
   $("#winList").innerHTML = wins.map(w => `<div class="win-row rv" style="--c:${w.c}"><div class="p">${w.p}</div><div class="e">${w.e}</div><div class="w">${w.w}</div><div class="t">Samba ${w.t}</div></div>`).join("");
   $("#pillars").innerHTML = pillars.map(([i,h,p]) => `<div class="pillar rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
