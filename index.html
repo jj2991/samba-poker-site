@@ -26,7 +26,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--black);color:var(--white);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h1,h2,h3{text-wrap:balance;font-family:var(--display);font-weight:800;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
 p{margin:0}
 .wrap{width:min(var(--max),100% - 48px);margin-inline:auto}
 .kicker{font:700 14px/1 var(--text);color:var(--accent);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:22px}
@@ -94,7 +94,7 @@ p{margin:0}
 /* ===== Seções ===== */
 section{padding:clamp(88px,11vw,150px) 0}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
-.sec-head h2{font-size:clamp(44px,6.4vw,96px);max-width:14ch}
+.sec-head h2{font-size:clamp(44px,6.4vw,96px);max-width:18ch}.nw{white-space:nowrap}
 .sec-head p{color:var(--muted-d);max-width:420px}
 
 /* Manifesto */
@@ -343,7 +343,7 @@ body.lock .mbar{display:none!important}
 .nf-logo{font:900 clamp(44px,5vw,68px)/1 var(--display);color:var(--accent);text-transform:uppercase;letter-spacing:.01em}
 .nf-tag{display:flex;align-items:center;gap:10px;font:700 13px var(--text);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.85);margin:24px 0 12px}
 .nf-tag b{background:var(--accent);color:#fff;padding:4px 7px;border-radius:3px;font-size:11px}
-.nf-bill h2{font-size:clamp(40px,5.4vw,80px);max-width:15ch}
+.nf-bill h2{font-size:clamp(40px,5.4vw,80px);max-width:22ch}
 .nf-meta{display:flex;gap:14px;flex-wrap:wrap;color:rgba(255,255,255,.75);font-size:15px;margin:16px 0 10px}
 .nf-meta .m{color:#46d369;font-weight:700}
 .nf-bill p{max-width:520px;color:rgba(255,255,255,.85);font-size:18px}
@@ -423,7 +423,7 @@ body.lock .mbar{display:none!important}
   <div class="hero-bg"><img src="assets/news-kelvin.jpg" alt="Kelvin Kerber com o troféu do 250K Super High Roller do BSOP Millions" fetchpriority="high"></div>
   <div class="wrap">
     <div class="kicker">Samba Poker Team · desde 2013</div>
-    <h1>O maior time de poker do <em>Brasil</em></h1>
+    <h1><span class="nw">O maior time</span> <span class="nw">de poker</span> <span class="nw">do <em>Brasil</em></span></h1>
     <p class="lead">Mais de 400 atletas vivendo exclusivamente de poker. Oito times, coaches campeões dos maiores torneios do mundo e uma estrutura feita para quem joga para ganhar.</p>
     <div class="ctas">
       <a class="btn btn-red" href="#portas" data-door="jogar">Quero jogar no Samba</a>
@@ -472,7 +472,7 @@ body.lock .mbar{display:none!important}
 <section class="wins" id="conquistas">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">Hall de conquistas</div><h2>Títulos que falam por nós</h2></div>
+      <div><div class="kicker">Hall de conquistas</div><h2>Títulos que <span class="nw">falam por nós</span></h2></div>
       <p>Do BSOP Millions ao WCOOP, os jogadores do Samba estão nas mesas finais que importam.</p>
     </div>
     <div class="wins-grid">
@@ -512,14 +512,14 @@ body.lock .mbar{display:none!important}
 <section class="people" id="pessoas">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">Os sócios</div><h2>Quem comanda o jogo</h2></div>
+      <div><div class="kicker">Os sócios</div><h2>Quem comanda <span class="nw">o jogo</span></h2></div>
       <p>Jogadores de alto nível que dividem a mesa, o estudo e a gestão do time.</p>
     </div>
     <div class="people-grid">
-      <article class="person rv"><img src="assets/coaches/395.jpg" alt="Kelvin Kerber" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Kelvin Kerber</h3><p>Campeão do 250K Super High Roller do BSOP Millions 2026.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/396.jpg" alt="Pedro Padilha" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Pedro Padilha</h3><p>Vice no WCOOP #73-H e presença constante nas grandes séries online.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/392.jpg" alt="Fabiano Kovalski" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
-      <article class="person rv"><img src="assets/coaches/3616.jpg" alt="Felipe Boianovsky" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/395.jpg" alt="Kelvin Kerber" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Kelvin<br>Kerber</h3><p>Campeão do 250K Super High Roller do BSOP Millions 2026.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/396.jpg" alt="Pedro Padilha" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Pedro<br>Padilha</h3><p>Vice no WCOOP #73-H e presença constante nas grandes séries online.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/392.jpg" alt="Fabiano Kovalski" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Fabiano<br>Kovalski</h3><p>Mesa final do The Venom e referência na formação de jogadores do time.</p></div></article>
+      <article class="person rv"><img src="assets/coaches/3616.jpg" alt="Felipe Boianovsky" loading="lazy"><div class="in"><div class="role">Sócio · Head coach</div><h3>Felipe<br>Boianovsky</h3><p>Lipe Piv, trajetória sólida no poker live e online, chegou como sócio em 2026.</p></div></article>
     </div>
     <div class="hc">
       <div class="hc-head"><h3>12 head coaches</h3><p>Campeões do BSOP, WSOP, WCOOP e de uma lista colossal de torneios.</p></div>
@@ -533,7 +533,7 @@ body.lock .mbar{display:none!important}
 <section class="teams" id="times">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">Ecossistema Samba</div><h2>Oito times, uma só força</h2></div>
+      <div><div class="kicker">Ecossistema Samba</div><h2>Oito times, <span class="nw">uma só força</span></h2></div>
       <p>Cada time tem identidade, coaches e comunidade próprios. Todos com a estrutura e o padrão Samba.</p>
     </div>
     <div class="team-grid" id="teamGrid"></div>
@@ -544,7 +544,7 @@ body.lock .mbar{display:none!important}
 <section class="machine" id="estrutura">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">A estrutura</div><h2>Tudo que um campeão precisa</h2></div>
+      <div><div class="kicker">A estrutura</div><h2>Tudo que um <span class="nw">campeão precisa</span></h2></div>
       <p>O jogador se concentra em jogar e evoluir. O resto é com a gente.</p>
     </div>
     <div class="pillars" id="pillars"></div>
@@ -555,7 +555,7 @@ body.lock .mbar{display:none!important}
 <section class="career" id="carreira">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">Plano de carreira</div><h2>Do primeiro grind ao time principal</h2></div>
+      <div><div class="kicker">Plano de carreira</div><h2>Do primeiro grind <span class="nw">ao time principal</span></h2></div>
       <p>Você entra no nível certo para o seu jogo e sobe a cada novo patamar: buy-ins, stakes e volume de torneios.</p>
     </div>
     <div class="ladder">
@@ -574,7 +574,7 @@ body.lock .mbar{display:none!important}
     <div class="wrap">
       <div class="nf-logo">SambaFlix</div>
       <div class="nf-tag"><b>Aula</b>Em destaque no SambaFlix</div>
-      <h2>Review de mesa final com Kelvin e Padilha</h2>
+      <h2>Review de <span class="nw">mesa final</span> <span class="nw">com Kelvin e Padilha</span></h2>
       <div class="nf-meta"><span class="m">Novo</span><span>Aula de poker</span><span>1h30</span><span>PT</span></div>
       <p>Mais de 3.000 vídeos com os coaches do Samba: aulas, reviews, liveplays e mesas finais comentadas. Comece grátis.</p>
       <div class="nf-ctas">
@@ -608,7 +608,7 @@ body.lock .mbar{display:none!important}
 <section class="doors" id="portas">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker">Seu próximo passo</div><h2>Faça parte do Samba</h2></div>
+      <div><div class="kicker">Seu próximo passo</div><h2>Faça parte <span class="nw">do Samba</span></h2></div>
     </div>
     <div class="door-tabs" role="tablist">
       <button class="door" role="tab" id="t-jogar" aria-controls="p-jogar" aria-selected="true">
